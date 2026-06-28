@@ -11,6 +11,24 @@ export const CryptoProvider = ({ children }) => {
   const [limit, setLimit] = useState(10);
   const [filter, setFilter] = useState('');
   const [sortBy, setSortBy] = useState('market_cap_desc');
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const stored = localStorage.getItem('favorites');
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [showFavorites, setShowFavorites] = useState(false);
+
+  const toggleFavorite = (id) =>
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]
+    );
+
+  useEffect(() => {
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+  }, [favorites]);
 
   useEffect(() => {
     const fetchCoins = async () => {
@@ -43,6 +61,10 @@ export const CryptoProvider = ({ children }) => {
         setFilter,
         sortBy,
         setSortBy,
+        favorites,
+        toggleFavorite,
+        showFavorites,
+        setShowFavorites,
       }}
     >
       {children}

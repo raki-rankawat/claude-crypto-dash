@@ -2,17 +2,20 @@ import CoinCard from '../components/CoinCard';
 import LimitSelector from '../components/LimitSelector';
 import FilterInput from '../components/FilterInput';
 import SortSelector from '../components/SortSelector';
+import FavoritesToggle from '../components/FavoritesToggle';
 import Spinner from '../components/Spinner';
 import { useCrypto } from '../context/CryptoContext';
 
 const HomePage = () => {
-  const { coins, filter, sortBy, loading, error } = useCrypto();
+  const { coins, filter, sortBy, loading, error, favorites, showFavorites } =
+    useCrypto();
   const filteredCoins = coins
     .filter((coin) => {
-      return (
+      const matchesText =
         coin.name.toLowerCase().includes(filter.toLowerCase()) ||
-        coin.symbol.toLowerCase().includes(filter.toLowerCase())
-      );
+        coin.symbol.toLowerCase().includes(filter.toLowerCase());
+      const matchesFav = !showFavorites || favorites.includes(coin.id);
+      return matchesText && matchesFav;
     })
     .slice()
     .sort((a, b) => {
@@ -42,6 +45,7 @@ const HomePage = () => {
         <FilterInput />
         <LimitSelector />
         <SortSelector />
+        <FavoritesToggle />
       </div>
 
       {!loading && !error && (

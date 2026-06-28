@@ -58,6 +58,22 @@ a {
   color: #aaa;
 }
 
+.favorite-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #f5c518;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0;
+  transition: transform 0.15s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
 .positive {
   color: #4caf50;
 }
@@ -103,6 +119,26 @@ a {
   background: #1c1f26;
   color: white;
   border: none;
+}
+
+.favorites-toggle {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: #1c1f26;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.favorites-toggle:hover {
+  background: #262b36;
+}
+
+.favorites-toggle.active {
+  background: #f5c518;
+  color: #0e1117;
 }
 
 /* Filter Input */
