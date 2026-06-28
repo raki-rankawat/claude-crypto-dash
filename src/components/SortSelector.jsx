@@ -1,11 +1,15 @@
-const SortSelector = ({ sortBy, onSortChange }) => {
+import { useCrypto } from '../context/CryptoContext';
+
+const SortSelector = () => {
+  const { sortBy, setSortBy } = useCrypto();
+
   return (
     <div className='controls'>
       <label htmlFor='sort'>Sort By:</label>
       <select
         id='sort'
         value={sortBy}
-        onChange={(e) => onSortChange(e.target.value)}
+        onChange={(e) => setSortBy(e.target.value)}
       >
         <option value='market_cap_desc'>Market Cap (High To Low)</option>
         <option value='market_cap_asc'>Market Cap (Low To High)</option>

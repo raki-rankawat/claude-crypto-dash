@@ -3,18 +3,10 @@ import LimitSelector from '../components/LimitSelector';
 import FilterInput from '../components/FilterInput';
 import SortSelector from '../components/SortSelector';
 import Spinner from '../components/Spinner';
+import { useCrypto } from '../context/CryptoContext';
 
-const HomePage = ({
-  coins,
-  filter,
-  setFilter,
-  limit,
-  setLimit,
-  sortBy,
-  setSortBy,
-  loading,
-  error,
-}) => {
+const HomePage = () => {
+  const { coins, filter, sortBy, loading, error } = useCrypto();
   const filteredCoins = coins
     .filter((coin) => {
       return (
@@ -47,9 +39,9 @@ const HomePage = ({
       {error && <div className='error'>{error}</div>}
 
       <div className='top-controls'>
-        <FilterInput filter={filter} onFilterChange={setFilter} />
-        <LimitSelector limit={limit} onLimitChange={setLimit} />
-        <SortSelector sortBy={sortBy} onSortChange={setSortBy} />
+        <FilterInput />
+        <LimitSelector />
+        <SortSelector />
       </div>
 
       {!loading && !error && (
